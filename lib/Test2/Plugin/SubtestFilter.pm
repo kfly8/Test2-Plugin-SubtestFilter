@@ -5,7 +5,7 @@ use warnings;
 use Encode qw(decode_utf8);
 use Test2::API qw(context);
 
-our $VERSION = "v0.70.0";
+our $VERSION = "v0.71.0";
 
 our $SEPARATOR = ' ';
 
