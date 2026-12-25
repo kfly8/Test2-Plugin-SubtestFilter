@@ -1,6 +1,8 @@
 Revision history for Perl extension Test2-Plugin-SubtestFilter
 
 {{$NEXT}}
+
+v0.71.0 2026-12-25T13:16:05Z
     - Run all descendants of a matching subtest even with anchored filters.
     - Treat SUBTEST_FILTER=0 as a non-empty filter.
     - Recognize quoted subtest names containing the other quote character.
