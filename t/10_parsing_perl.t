@@ -15,6 +15,9 @@ my %before = (
     'indented tag in heredoc' => "my \$h = <<'END';\n  END\n}\nEND",
     'space after qr'         => 'my $re = qr /#/;',
     'qw with # delimiters'   => 'my @w = qw#x y#;',
+    'spaced substitution'    => '$s =~ s /#//;',
+    'heredoc tag with hyphen' => "my \$h = <<\"END-TEXT\";\n}\nEND-TEXT",
+    'variable named qw'      => 'my $x = $qw / 2;',
 );
 
 for my $name (sort keys %before) {
@@ -24,6 +27,13 @@ for my $name (sort keys %before) {
 
     my $paths = Test2::Plugin::SubtestFilter::_parse_subtest_structure($file);
     is $paths, [['outer'], ['outer', 'target']], $name;
+}
+
+{
+    my ($fh, $file) = tempfile(SUFFIX => '.t', UNLINK => 1);
+    print $fh "my \$text = <<END; subtest target => sub { };\nbody\nEND\n";
+    close $fh or die $!;
+    is Test2::Plugin::SubtestFilter::_parse_subtest_structure($file), [['target']], 'code after a heredoc mark';
 }
 
 my ($fh, $file) = tempfile(SUFFIX => '.t', UNLINK => 1);
