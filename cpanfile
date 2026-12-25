@@ -1,4 +1,4 @@
-requires 'perl', '5.016';
+requires 'perl', '5.024000';
 requires 'Test2::API';
 
 on 'test' => sub {

@@ -1,11 +1,11 @@
 package Test2::Plugin::SubtestFilter;
-use 5.016;
+use 5.024;
 use strict;
 use warnings;
 use Encode qw(decode_utf8);
 use Test2::API qw(context);
 
-our $VERSION = "0.07";
+our $VERSION = "v0.70.0";
 
 our $SEPARATOR = ' ';
 
