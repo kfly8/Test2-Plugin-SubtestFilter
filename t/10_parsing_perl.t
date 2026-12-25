@@ -11,6 +11,10 @@ my %before = (
     'apostrophe in heredoc'  => "my \$h = <<~EOF;\n    don't {\n    EOF",
     'quote in a match'       => 'my $ok = "x" =~ /[\'"{]/;',
     'quote in split'         => q{my @p = split /'/, "a";},
+    'punctuation variables'  => 'local $" = ", "; local $\' = 1;',
+    'indented tag in heredoc' => "my \$h = <<'END';\n  END\n}\nEND",
+    'space after qr'         => 'my $re = qr /#/;',
+    'qw with # delimiters'   => 'my @w = qw#x y#;',
 );
 
 for my $name (sort keys %before) {
@@ -21,5 +25,10 @@ for my $name (sort keys %before) {
     my $paths = Test2::Plugin::SubtestFilter::_parse_subtest_structure($file);
     is $paths, [['outer'], ['outer', 'target']], $name;
 }
+
+my ($fh, $file) = tempfile(SUFFIX => '.t', UNLINK => 1);
+print $fh "my %handlers = (subtest_helper => sub { });\n";
+close $fh or die $!;
+is Test2::Plugin::SubtestFilter::_parse_subtest_structure($file), [], 'subtest_helper is not a subtest';
 
 done_testing;

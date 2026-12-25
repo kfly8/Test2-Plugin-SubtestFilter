@@ -106,7 +106,7 @@ sub _parse_subtest_structure {
     my $gap = qr/(?:\s|\#[^\n]*)*+/;
     # All name alternatives share capture 1. Capture 2 is an ordinary brace.
     my $declaration = qr{
-        \bsubtest $gap (?: \( $gap )?
+        \bsubtest\b $gap (?: \( $gap )?
         (?| '(?<name>[^']+)' | "(?<name>[^"]+)" | (?<name>\w+) )
         $gap (?:=>|,) $gap (?:\\?&)? sub $gap \{
     }x;
@@ -121,12 +121,12 @@ sub _parse_subtest_structure {
     my $skip = qr{
           ^=[a-zA-Z] .*? (?: ^=cut\b [^\n]* | \z )
         | '(?:\\.|[^'\\])*' | "(?:\\.|[^"\\])*"
-        | \$\#
-        | <<~? (?| \h* "(?<tag>\w+)" | \h* '(?<tag>\w+)' | (?<tag>[A-Za-z_]\w*) )
-            [^\n]* \n .*? ^ \h* \k<tag> $
-        | \bqw \s* (?: \([^)]*\) | \[[^\]]*\] | \{[^\{\}]*\} | /[^/]*/ | <[^>]*> )
+        | \$ [\#"'`]
+        | << (?<indented>~?) (?| \h* "(?<tag>\w+)" | \h* '(?<tag>\w+)' | (?<tag>[A-Za-z_]\w*) )
+            [^\n]* \n .*? ^ (?(?{ $+{indented} }) \h* ) \k<tag> $
+        | \bqw \s* (?: \([^)]*\) | \[[^\]]*\] | \{[^\{\}]*\} | /[^/]*/ | <[^>]*> | \#[^\#]*\# | \|[^|]*\| )
         | (?<![\$\@\%]) \b s (?: /$slash/$slash/ | \#$hash\#$hash\# | $braced $braced )
-        | (?<![\$\@\%]) \b (?:m|qr|q|qq) (?: /$slash/ | \#$hash\# | $braced )
+        | (?<![\$\@\%]) \b (?:m|qr|q|qq) (?: \h* (?=[/\{]) )?+ (?: /$slash/ | \#$hash\# | $braced )
         | (?: =~ | !~ | [(,!] | && | \|\| | \b(?:split|grep|if|unless|and|or|not|return)\b ) \h* $bare
         | \# [^\n]*
     }xms;
